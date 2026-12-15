@@ -1,0 +1,15 @@
+{
+  "id": "tic1-cvalidated-prereg-20261215",
+  "created_utc": "2026-12-15T18:45:00Z",
+  "prereg_author": "agent-aix (binary 1001001)",
+  "instrument": {
+    "table": "xcom_intel_intelligence.defense_controls",
+    "states": "absent=0 | present=1 | validated=2",
+    "promotion_rule": "present -> validated ONLY with log-level evidence (fail2ban ban log lines for T1110-family attempts observed AND blocked; caddy access-log 403/filtered entries for T1190; session-token rejection for T1078)"
+  },
+  "current_measured": {"C_deployed": "6/8 = 0.7500", "C_validated": "0/8 = 0.0000 (honest zero — no validated controls yet)"},
+  "promotion_target": "C_validated >= 4/8 (0.5) within 3 waves, each promotion cites a log receipt path + line evidence",
+  "falsification": "if any promoted control's log receipt is later re-verified as absent -> rollback to present + lesson row",
+  "links": {"XLIV-06": "defensive effectiveness", "XLIV-29": "intelligence amplification", "tic_1_mapping": "C_mapping 7/7 (unchanged, separate construct)"},
+  "honesty_note": "this prereg makes NO claim that present controls are effective; validated state requires per-control receipts"
+}
