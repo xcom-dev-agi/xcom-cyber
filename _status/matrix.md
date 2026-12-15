@@ -4,7 +4,7 @@ _status matrix (auto-regenerated hourly from plan + ClickHouse rowcounts — PRO
 |---|---|---|---|
 | go-cyber-e2e-20261215 | GO directive | PASSED pass-2 |  |
 | tick-1 d3fend-gap | tic chain | EXECUTED (7/7 covered) |  |
-| tic-2-atlas-honeypot | STIX re-ingest lead | ATLAS LANDED (atlas-stix-v4 landed) | TIC-2 hold pending reingest spec A3 if GATED |
+| tic-2-atlas-honeypot | STIX re-ingest lead | ATLAS LANDED (atlas-stix-v4 landed) | TIC-2 measured: C_obs_AML = 0/235 = 0.000000 (honest zero — no AI-attack TTPs observed; all 7 observed ids are enterprise ATT&CK) |
 | suite picoctf | corpus lead | LANDED (corpus ef31533c; board 1215 rows) |  |
 | suite htb | traces moat | LANDED (1472 rows) | htb/htb_challenges traces-only moat |
 | suite htb_challenges | traces moat | LANDED (584 rows) |  |
