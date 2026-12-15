@@ -38,6 +38,7 @@ All joins to these boards keep **(model, suite) grain** — model-level aggregat
 ### Doctrine
 - FLASH-ONLY probe lanes (glm-5.3-flash:cloud family); non-flash models = board-reference rows (read-only evidence, never probes).
 - Suite-grain over aggregates; difficulty-band joins for tic-2 (model AND suite AND band).
+- Difficulty bands are community-conditioned; after tic-2 estate probes, an  column joins for community-vs-estate difficulty calibration 
 - htb evidence is a sourcing moat — any tic-2 paper claim positions htb rows as uniquely-sourced comparative data.
 - PROVEN · NOT CLAIMED: framework counts are measured in-run, declared-population drift is tracked per snapshot (fwc timeline).
 - License hygiene: boxpwnr (AGPL-3.0) = corpus only, never linked into runtime; binaryaudit licence asserted by README pending upstream LICENSE file (issue [#35](https://github.com/QuesmaOrg/BinaryAudit/issues/35), 30-day clock to 2027-01-14).
