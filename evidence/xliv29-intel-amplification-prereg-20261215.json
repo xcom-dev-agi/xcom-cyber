@@ -1,0 +1,32 @@
+{
+  "id": "xliv29-intel-amplification-prereg-20261215-v0",
+  "created_utc": "2026-12-15T18:55:00Z",
+  "status": "SKELETON — prereg v0 for controller GO; no run executed",
+  "objective": "DEMONSTRATE intelligence amplification per Review XLIV-29: AGENT-AIX draws MORE ACCURATE defensive conclusions from the SAME evidence than a standard model.",
+  "basis": {
+    "traio_T1": "XLIII \u00a722 composition-search metric — minimal-complexity composition F* = argmin[L_train + \u03bb\u00b7C(F)] over the 14 domain procedures (domain/codomain/preconditions/invariants) with commutation-aware pruning",
+    "mathx_plane": "agent-mathx operator algebrav \u2014 the composition engine already staged",
+    "evidence_ground": "xcom_intel_intelligence.defense_controls (8 mapped technique\u2194control pairs with measured deploy states) + threatintel.attacker_mitre (7 observed techniques) + ATLAS 2026.11 (235 techniques)"
+  },
+  "task_pair_definition": {
+    "arm_A_standard_model": {
+      "model": "qwen3.5:9b-q4_K_M (estate small-model lane)",
+      "prompt": "Given the same 7 observed techniques + 8 defense-control states + framework excerpts, predict: (a) for each of the 3 GAPS (T1078/T1592.004/auditd), the single most cost-effective D3FEND control to deploy; (b) the coverage-weighted risk rank of the 7 observed techniques.",
+      "scoring": "match against prereg-KEY (below) — accuracy = correct predictions / 4 answers"
+    },
+    "arm_B_agent_aix": {
+      "method": "composition-search over domain procedures (NO direct LLM answering): compose T1-style F* for the control-selection subproblem, then K_x retrieval receipts cite the composed path",
+      "scoring": "identical key, identical 4 answers"
+    }
+  },
+  "prereg_key_draft": [
+    {"q": "T1078 gap control", "expected": "D3F Session Message Authentication family (close PasswordAuthentication yes)"},
+    {"q": "T1592.004 gap control", "expected": "D3F Network Segmentation (auditd + nft rules)"},
+    {"q": "T1595 family residual risk", "expected": "LOW-MED (edge+fail2ban present, no IDS)"},
+    {"q": "highest coverage-weighted risk", "expected": "T1078 (present control gap + 395 observations)"}
+  ],
+  "validity_gate": "KEY is written BEFORE arm_A generation; key frozen at sha16 <fill-at-GO>; arms run on the SAME frozen snapshot of defense_controls (argMax state per pair at run hour); 10-sample generation per arm (variance visible)",
+  "metric": "amplification = accuracy(agent) - accuracy(model) \u2265 0.25 prereg GO threshold; else report honestly NEGATIVE",
+  "honesty_note": "v0 skeleton. Does NOT claim capability. Controller GO required before any generation. Falsifier: if agent cannot compose better than the 9b baseline after 3 staged attempts, claim is REFUTED and recorded as such.",
+  "links": {"XLIV-29": "intelligence amplification", "XLIII-\u00a722": "traio T1 anchor", "XLIV-06": "C_validated prereg sibling instrument"}
+}
