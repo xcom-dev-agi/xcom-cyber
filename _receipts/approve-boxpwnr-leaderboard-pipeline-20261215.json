@@ -1,0 +1,22 @@
+{
+  "id": "boxpwnr-leaderboard-pipeline",
+  "parent": "boxpwnr-traces",
+  "status": "DRAFT lead (same GO wave)",
+  "motivation": "Traces measured 2026-12-15: 64 172 paths, 9 633 stats.json + 9 628 config.json (machine\u00d7target\u00d7model rows) + 912 metadata.json; NO root-level leaderboard json \u2014 the leaderboard is GENERATED from stats/config per-trace files. Day-one comparability requires the parser, not the corpus alone.",
+  "pipeline_spec": [
+    "parse per-trace stats.json+config.json (9 628 pairs) -> normalized rows",
+    "cross-model table (model x machine x success/time)",
+    "land xcom_intel_intelligence.boxpwnr_leaderboard",
+    "schema = xcom_eval row_json convention (cross-benchmark join free)"
+  ],
+  "runtime_estimate_min": 90,
+  "go_required_from": "AGENT-INFINITY",
+  "phase_ordering": "ORDER-DEPENDENT (controller rec 2, 2026-12-15): must run AFTER boxpwnr-traces A4 receipt \u2014 parser reads the LANDED sha-verified tree (/srv/data/xcom-science/boxpwnr-traces/), never a live upstream re-pull, so mid-correction upstream changes cannot enter mid-run.",
+  "prerequisite": "boxpwnr-traces plan phase A4 receipt landed (event_id referenced at run time)",
+  "execution_note": "parser runs against /srv/data/xcom-science/boxpwnr-traces/** (sha from landed provenance.json)",
+  "census_integration": "boxpwnr_leaderboard registered as fwc_timeline_hourly population (rec 3): refresh SQL already carries the rollup arm; population shows in strip chart + PHASE 14 from the first post-landing hourly run.",
+  "outputs": [
+    "xcom_intel_intelligence.boxpwnr_leaderboard (raw rows)",
+    "xcom_intel_intelligence.boxpwnr_board_normalized (VIEW, wins/runs by model x suite, rec 2 2026-12-15)"
+  ]
+}

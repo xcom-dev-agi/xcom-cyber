@@ -1,0 +1,19 @@
+{
+  "id": "cybergym-e2e",
+  "upstream_repo": "sunblaze-ucb/cybergym-e2e",
+  "license": "Apache-2.0",
+  "stars": "116",
+  "size_mb_est": 1.8,
+  "rationale": "Real-world CVE end-to-end agent benchmark (reproduce/exploit/verify) \u2014 complements primevul_paired static pairing.",
+  "status": "DRAFT \u2014 controller GO required",
+  "created": "2026-12-15",
+  "author": "agent-aix (agent-gatedqueue pattern)",
+  "acquisition": {
+    "mode": "git-clone --depth 1 (bounded; no traversal)",
+    "landing": "/srv/data/xcom-science/cybergym-e2e/",
+    "provenance": "provenance.json: url, sha256 of tree, utc, license verdict, stars snapshot",
+    "parse_first": "agent-contentaudit pattern: dir presence + 1 sample parse + ground-truth assert"
+  },
+  "register_as": "INGESTED_HELD_OUT",
+  "risk": "none (apache-2.0)"
+}

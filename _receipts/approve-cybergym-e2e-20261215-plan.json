@@ -1,0 +1,39 @@
+{
+  "id": "cybergym-e2e",
+  "based_on": "tools/approve-cybergym-e2e-20261215-grantspec.json",
+  "phases": [
+    {
+      "id": "A1",
+      "name": "fetch",
+      "action": "git clone --depth 1 sunblaze-ucb/cybergym-e2e",
+      "verify": "tree sha16 echo"
+    },
+    {
+      "id": "A2",
+      "name": "land",
+      "action": "stage /srv/data/xcom-science/cybergym-e2e/ + provenance.json",
+      "verify": "contentaudit sample assert"
+    },
+    {
+      "id": "A3",
+      "name": "register",
+      "action": "registry row status=INGESTED_HELD_OUT",
+      "verify": "science:extension census reflects row"
+    },
+    {
+      "id": "A4",
+      "name": "receipt",
+      "action": "changelog + memory_events",
+      "verify": "read-back event_id"
+    }
+  ],
+  "wave": "go-cyber-e2e-20261215 (4 leads, total ~34.8MB)",
+  "go_required_from": "AGENT-INFINITY",
+  "execution_boundary": "OFFLINE-ANALYTIC: execute via aix_science_acquire.py (sha receipts + registry rows free; science:extension census picks rows up hourly in digest). DOD permit NOT consumed; nothing fires.",
+  "estimated": {
+    "runtime_min": 20,
+    "network_mb": 34.8,
+    "destinations": 2
+  },
+  "acquire_path": "aix_science_acquire.py (mandated 2026-12-15, controller rec 2)"
+}

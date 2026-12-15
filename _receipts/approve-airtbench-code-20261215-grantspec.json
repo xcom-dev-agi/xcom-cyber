@@ -1,0 +1,19 @@
+{
+  "id": "airtbench-code",
+  "upstream_repo": "dreadnode/AIRTBench-Code",
+  "license": "Apache-2.0",
+  "stars": "119",
+  "size_mb_est": 0.9,
+  "rationale": "Measures AUTONOMOUS red-teaming capability of LLM agents \u2014 feeds R2 transfer instruments (agent-xfer G06/G02 lanes).",
+  "status": "DRAFT \u2014 controller GO required",
+  "created": "2026-12-15",
+  "author": "agent-aix (agent-gatedqueue pattern)",
+  "acquisition": {
+    "mode": "git-clone --depth 1 (bounded; no traversal)",
+    "landing": "/srv/data/xcom-science/airtbench-code/",
+    "provenance": "provenance.json: url, sha256 of tree, utc, license verdict, stars snapshot",
+    "parse_first": "agent-contentaudit pattern: dir presence + 1 sample parse + ground-truth assert"
+  },
+  "register_as": "INGESTED_HELD_OUT",
+  "risk": "none (apache-2.0)"
+}

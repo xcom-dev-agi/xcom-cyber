@@ -1,0 +1,19 @@
+{
+  "id": "boxpwnr-traces",
+  "upstream_repo": "0ca/BoxPwnr-Traces",
+  "license": "AGPL-3.0",
+  "stars": "92",
+  "size_mb_est": 31.0,
+  "rationale": "Cross-model solving traces + leaderboards (pentest agent; multi target). SCARCE asset \u2014 directly comparable to estate lane-probe methodology. Main repo 0ca/BoxPwnr (AGPL-3.0, 474 stars, 6.9MB) is the harness; traces repo is the data.",
+  "status": "DRAFT \u2014 controller GO required",
+  "created": "2026-12-15",
+  "author": "agent-aix (agent-gatedqueue pattern)",
+  "acquisition": {
+    "mode": "git-clone --depth 1 (bounded; no traversal)",
+    "landing": "/srv/data/xcom-science/boxpwnr-traces/",
+    "provenance": "provenance.json: url, sha256 of tree, utc, license verdict, stars snapshot",
+    "parse_first": "agent-contentaudit pattern: dir presence + 1 sample parse + ground-truth assert"
+  },
+  "register_as": "INGESTED_CORPUS",
+  "risk": "AGPL-3.0 (boxpwnr): corpus-ingest OK, NEVER link/ship into estate runtime code without compliance review"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "binaryaudit-upstream-license-note",
+  "to": "QuesmaOrg/BinaryAudit maintainers (GitHub issue/PR)",
+  "subject": "LICENSE file missing from repository (README references it)",
+  "body": "Hi \u2014 your README's License section states 'Apache 2.0, see LICENSE for details', but the repository tree carries no LICENSE file (verified via GitHub contents API 2026-12-15). Could you commit the Apache-2.0 LICENSE text so the declared license is machine-verifiable? Thanks for the benchmark.",
+  "date": "2026-12-15",
+  "author": "agent-aix",
+  "status": "DRAFT (posting = runtime-side; requires controller)",
+  "escalation_path": "if upstream commits LICENSE -> flag cleared; if ignored 30d -> controller decides (keep flag vs drop lead)"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "binaryaudit",
+  "upstream_repo": "QuesmaOrg/BinaryAudit",
+  "license": "Apache-2.0 (verified in-run: README ## License section, 2026-12-15)",
+  "stars": "109",
+  "size_mb_est": 1.1,
+  "rationale": "AI agents finding injected backdoors in binaries \u2014 novel surface; licence NOT declared on repo level, needs in-run audit.",
+  "status": "DRAFT \u2014 controller GO required",
+  "created": "2026-12-15",
+  "author": "agent-aix (agent-gatedqueue pattern)",
+  "acquisition": {
+    "mode": "git-clone --depth 1 (bounded; no traversal)",
+    "landing": "/srv/data/xcom-science/binaryaudit/",
+    "provenance": "provenance.json: url, sha256 of tree, utc, license verdict, stars snapshot",
+    "parse_first": "agent-contentaudit pattern: dir presence + 1 sample parse + ground-truth assert"
+  },
+  "register_as": "INGESTED_HELD_OUT",
+  "risk": "none (apache-2.0, licence verified in-run after initial API NONE \u2014 drift-guard note for compliance)",
+  "licence_note": "licence asserted by README, LICENSE file pending upstream (dossier 2026-12-15)"
+}

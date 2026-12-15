@@ -1,0 +1,45 @@
+{
+  "id": "boxpwnr-traces",
+  "based_on": "tools/approve-boxpwnr-traces-20261215-grantspec.json",
+  "phases": [
+    {
+      "id": "A1",
+      "name": "fetch",
+      "action": "git clone --depth 1 0ca/BoxPwnr-Traces",
+      "verify": "tree sha16 echo"
+    },
+    {
+      "id": "A2",
+      "name": "land",
+      "action": "stage /srv/data/xcom-science/boxpwnr-traces/ + provenance.json",
+      "verify": "contentaudit sample assert"
+    },
+    {
+      "id": "A3",
+      "name": "register",
+      "action": "registry row status=INGESTED_CORPUS",
+      "verify": "science:extension census reflects row"
+    },
+    {
+      "id": "A4",
+      "name": "receipt",
+      "action": "changelog + memory_events",
+      "verify": "read-back event_id"
+    },
+    {
+      "id": "A5",
+      "name": "successor",
+      "action": "trigger boxpwnr-leaderboard-pipeline (order-dependent, controller rec 2)",
+      "verify": "pipeline reads landed tree, provenance sha match asserted before parse"
+    }
+  ],
+  "wave": "go-cyber-e2e-20261215 (4 leads, total ~34.8MB)",
+  "go_required_from": "AGENT-INFINITY",
+  "execution_boundary": "OFFLINE-ANALYTIC: execute via aix_science_acquire.py (sha receipts + registry rows free; science:extension census picks rows up hourly in digest). DOD permit NOT consumed; nothing fires.",
+  "estimated": {
+    "runtime_min": 20,
+    "network_mb": 34.8,
+    "destinations": 2
+  },
+  "acquire_path": "aix_science_acquire.py (mandated 2026-12-15, controller rec 2)"
+}
